@@ -1,0 +1,11 @@
+FROM n8nio/n8n:latest
+
+USER root
+
+# Install Python 3 and pip
+RUN apk add --no-cache python3 py3-pip
+
+# Install Python packages for Excel and data manipulation
+RUN pip3 install --break-system-packages openpyxl pandas xlrd
+
+USER node
